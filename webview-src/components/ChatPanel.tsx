@@ -4,6 +4,8 @@ import { vscode } from "../vscode";
 import type { ChatMessage, ExtToWebviewMessage, Progress } from "../types";
 import {
   type Message,
+  inputAfterSend,
+  offersChoices,
   responseToMessage,
   withUnplaced,
 } from "../responseToMessage";
@@ -85,9 +87,7 @@ export function ChatPanel(): React.ReactElement {
     setHistory((h) => [...h, prompt]);
     setHistoryIndex(-1);
     setSavedInput("");
-    if (text === input) {
-      setInput("");
-    }
+    setInput(inputAfterSend(text, input));
     setError(null);
     setMessages((prev) => [...prev, { role: "user", content: prompt }]);
     setProgress(null);
@@ -167,7 +167,7 @@ export function ChatPanel(): React.ReactElement {
             key={i}
             msg={msg}
             onChoose={
-              !loading && i === messages.length - 1 ? submit : undefined
+              offersChoices(i, messages.length, loading) ? submit : undefined
             }
           />
         ))}

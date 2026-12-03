@@ -49,6 +49,26 @@ export function responseToMessage(response: OceanumResponse): Message {
 }
 
 /**
+ * Whether message `index` of `count` offers its choices: only the latest, so a
+ * question already answered offers nothing, and not while a run is in flight.
+ */
+export function offersChoices(
+  index: number,
+  count: number,
+  loading: boolean,
+): boolean {
+  return !loading && index === count - 1;
+}
+
+/**
+ * What the box holds once `sent` has gone. Sending what was typed empties it;
+ * a picked choice leaves a half-typed draft where it was.
+ */
+export function inputAfterSend(sent: string, input: string): string {
+  return sent === input ? "" : input;
+}
+
+/**
  * Show `blocks` -- ones the notebook did not take -- under the latest answer.
  *
  * The extension reports them right after it places that answer's blocks, so
