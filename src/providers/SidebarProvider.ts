@@ -882,7 +882,13 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
           "incompatible version of the chat API.",
       );
     }
-    return { message: data.message, blocks: data.blocks };
+    return {
+      message: data.message,
+      blocks: data.blocks,
+      choices: Array.isArray(data.choices)
+        ? data.choices.filter((c) => typeof c === "string")
+        : undefined,
+    };
   }
 
   /**

@@ -36,6 +36,19 @@ describe("ChatBubble", () => {
     );
   });
 
+  it("offers the choices only when one can be sent", () => {
+    const choices = ["Wave data for Port Taranaki", "<b>Waves</b>"];
+    const msg: Message = { role: "assistant", content: "Which port?", choices };
+
+    expect(render(msg)).not.toContain("chat-choice");
+    const html = renderToStaticMarkup(
+      createElement(ChatBubble, { msg, onChoose: () => undefined }),
+    );
+    expect(html).toContain("Wave data for Port Taranaki</button>");
+    // Model output: text, never markup.
+    expect(html).toContain("&lt;b&gt;Waves&lt;/b&gt;</button>");
+  });
+
   it("says who said it", () => {
     expect(render({ role: "user", content: "hi" })).toContain(
       '<span class="chat-role">You</span>',

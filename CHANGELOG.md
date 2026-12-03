@@ -8,6 +8,9 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Added
 
+- **Suggested replies.** When Oceanum AI asks which of a few things you meant,
+  the likely answers are buttons under its question. Click one to send it, or
+  type your own.
 - **Notebooks tab.** The sidebar now has the same three tabs as the Oceanum
   panel in JupyterLab -- **Notebooks**, **Datamesh**, **Oceanum AI** -- and opens
   on Notebooks. It lists the notebooks you have stored on Oceanum.io and those

@@ -4,6 +4,8 @@ import { vscode } from "../vscode";
 import type { ChatMessage, ExtToWebviewMessage, Progress } from "../types";
 import {
   type Message,
+  inputAfterSend,
+  offersChoices,
   responseToMessage,
   withUnplaced,
 } from "../responseToMessage";
@@ -70,8 +72,9 @@ export function ChatPanel(): React.ReactElement {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
-  const submit = () => {
-    const prompt = input.trim();
+  // `text` is a picked choice; a half-typed draft is left in the box.
+  const submit = (text = input) => {
+    const prompt = text.trim();
     if (!prompt || loading) return;
 
     const chatHistory: ChatMessage[] = messages.map((m) => ({
@@ -84,7 +87,7 @@ export function ChatPanel(): React.ReactElement {
     setHistory((h) => [...h, prompt]);
     setHistoryIndex(-1);
     setSavedInput("");
-    setInput("");
+    setInput(inputAfterSend(text, input));
     setError(null);
     setMessages((prev) => [...prev, { role: "user", content: prompt }]);
     setProgress(null);
@@ -160,7 +163,13 @@ export function ChatPanel(): React.ReactElement {
 
       <div className="chat-messages">
         {messages.map((msg, i) => (
-          <ChatBubble key={i} msg={msg} />
+          <ChatBubble
+            key={i}
+            msg={msg}
+            onChoose={
+              offersChoices(i, messages.length, loading) ? submit : undefined
+            }
+          />
         ))}
         {loading && (
           <div className="chat-message chat-message--assistant">
@@ -193,7 +202,7 @@ export function ChatPanel(): React.ReactElement {
           ) : (
             <button
               className="chat-send"
-              onClick={submit}
+              onClick={() => submit()}
               disabled={!input.trim()}
             >
               Send

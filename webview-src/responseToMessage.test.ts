@@ -3,6 +3,8 @@ import { describe, it, expect } from "vitest";
 import {
   CODE_BLOCK_SEPARATOR,
   type Message,
+  inputAfterSend,
+  offersChoices,
   responseToMessage,
   withUnplaced,
 } from "./responseToMessage";
@@ -32,6 +34,15 @@ describe("responseToMessage", () => {
     expect(message.content).toBe("This queries wave height.");
     expect(message.code).toBe("ds = query()");
     expect(message.unplaced).toBeUndefined();
+  });
+
+  it("carries a question's choices", () => {
+    const choices = ["Wave data for Port Taranaki", "Wave data for Lyttelton"];
+
+    expect(
+      responseToMessage({ message: "Which port?", blocks: [], choices })
+        .choices,
+    ).toEqual(choices);
   });
 
   it("joins several code blocks rather than showing only one", () => {
@@ -125,5 +136,27 @@ describe("withUnplaced", () => {
 
     expect(shown[1]).toBe(conversation[1]);
     expect(shown[1].unplaced).toBeUndefined();
+  });
+});
+
+describe("offersChoices", () => {
+  it("offers them on the latest message of an idle chat only", () => {
+    expect(offersChoices(2, 3, false)).toBe(true);
+    // A question already answered.
+    expect(offersChoices(1, 3, false)).toBe(false);
+    // A click now would be a second request in flight.
+    expect(offersChoices(2, 3, true)).toBe(false);
+  });
+});
+
+describe("inputAfterSend", () => {
+  it("empties the box after sending what was typed", () => {
+    expect(inputAfterSend("plot Hs", "plot Hs")).toBe("");
+  });
+
+  it("keeps a half-typed draft when a choice is sent", () => {
+    expect(inputAfterSend("Wave data for Lyttelton", "and also")).toBe(
+      "and also",
+    );
   });
 });

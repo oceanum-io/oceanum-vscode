@@ -8,6 +8,8 @@ export interface Message {
   code?: string;
   /** Blocks that did not reach the notebook, shown under the bubble's text. */
   unplaced?: string;
+  /** Replies to offer while this is the latest message. */
+  choices?: string[];
 }
 
 /**
@@ -42,7 +44,28 @@ export function responseToMessage(response: OceanumResponse): Message {
     role: "assistant",
     content: response.message,
     code: code || undefined,
+    choices: response.choices,
   };
+}
+
+/**
+ * Whether message `index` of `count` offers its choices: only the latest, so a
+ * question already answered offers nothing, and not while a run is in flight.
+ */
+export function offersChoices(
+  index: number,
+  count: number,
+  loading: boolean,
+): boolean {
+  return !loading && index === count - 1;
+}
+
+/**
+ * What the box holds once `sent` has gone. Sending what was typed empties it;
+ * a picked choice leaves a half-typed draft where it was.
+ */
+export function inputAfterSend(sent: string, input: string): string {
+  return sent === input ? "" : input;
 }
 
 /**
