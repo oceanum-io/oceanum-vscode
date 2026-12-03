@@ -34,6 +34,15 @@ describe("responseToMessage", () => {
     expect(message.unplaced).toBeUndefined();
   });
 
+  it("carries a question's choices", () => {
+    const choices = ["Wave data for Port Taranaki", "Wave data for Lyttelton"];
+
+    expect(
+      responseToMessage({ message: "Which port?", blocks: [], choices })
+        .choices,
+    ).toEqual(choices);
+  });
+
   it("joins several code blocks rather than showing only one", () => {
     // The old contract could carry exactly one, so a naive port keeps `[0]` and
     // silently loses every later step (OCE-173).

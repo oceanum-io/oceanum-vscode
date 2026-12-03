@@ -39,6 +39,11 @@ export interface Block {
 export interface OceanumResponse {
   message: string;
   blocks: Block[];
+  /**
+   * Replies to offer when `message` is a clarifying question, each a complete
+   * request to send unchanged. Absent from an older backend.
+   */
+  choices?: string[];
 }
 
 export interface ChatMessage {

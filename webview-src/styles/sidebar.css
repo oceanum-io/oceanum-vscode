@@ -338,6 +338,30 @@ a:hover {
   cursor: default;
 }
 
+.chat-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* Wrapped, never cut: a click sends exactly what is shown. */
+.chat-choice {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-size: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.chat-choice:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
 /* Notebooks tab */
 .notebooks-toolbar {
   display: flex;

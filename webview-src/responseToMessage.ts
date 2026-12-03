@@ -8,6 +8,8 @@ export interface Message {
   code?: string;
   /** Blocks that did not reach the notebook, shown under the bubble's text. */
   unplaced?: string;
+  /** Replies to offer while this is the latest message. */
+  choices?: string[];
 }
 
 /**
@@ -42,6 +44,7 @@ export function responseToMessage(response: OceanumResponse): Message {
     role: "assistant",
     content: response.message,
     code: code || undefined,
+    choices: response.choices,
   };
 }
 
